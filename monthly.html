@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create & Edit Monthly Bill</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+background: #f4f6f8;
+}
+header {
+background: #2d89ef;
+color: white;
+text-align: center;
+padding: 15px 0;
+font-size: 1.8rem;
+font-weight: bold;
+}
+.container {
+max-width: 900px;
+margin: 20px auto;
+background: white;
+padding: 20px;
+border-radius: 12px;
+box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+h2 {
+text-align: center;
+color: #333;
+}
+form {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 10px;
+margin-bottom: 20px;
+}
+input, select, button {
+padding: 10px;
+font-size: 1rem;
+border: 1px solid #ccc;
+border-radius: 6px;
+}
+button {
+background: #2d89ef;
+color: white;
+border: none;
+cursor: pointer;
+transition: 0.3s ease;
+}
+button:hover {
+background: #1b5fa7;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 10px;
+}
+th, td {
+border: 1px solid #ddd;
+padding: 10px;
+text-align: center;
+}
+th {
+background-color: #2d89ef;
+color: white;
+}
+tr:nth-child(even) {
+background-color: #f9f9f9;
+}
+.summary {
+text-align: right;
+font-size: 1.1rem;
+font-weight: bold;
+margin-top: 10px;
+}
+.action-btn {
+padding: 5px 10px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+margin: 2px;
+}
+.edit-btn {
+background: #ffb703;
+color: white;
+}
+.delete-btn {
+background: #d90429;
+color: white;
+}
+.edit-btn:hover { background: #c97b00; }
+.delete-btn:hover { background: #a30015; }
+</style>
+</head>
+<body>
+<header>Create & Edit Monthly Bill</header>
+<div class="container">
+<h2>September 2025</h2>
+<!-- Form to Add Meal Records -->
+<form id="billForm">
+<input type="date" id="date" required>
+<select id="mealType" required>
+<option value="">Select Meal</option>
+<option value="Breakfast">Breakfast</option>
+<option value="Lunch">Lunch</option>
+<option value="Dinner">Dinner</option>
+</select>
+<input type="number" id="quantity" placeholder="Quantity" min="1" required>
+<input type="number" id="rate" placeholder="Rate (₹)" min="1" required>
+<button type="submit">Add Entry</button>
+</form>
+<!-- Table for Displaying Entries -->
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Meal</th>
+<th>Quantity</th>
+<th>Rate (₹)</th>
+<th>Total (₹)</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="billTable"></tbody>
+</table>
+<div class="summary">
+Total Bill: ₹<span id="totalAmount">0</span>
+</div>
+</div>
+<script>
+const form = document.getElementById('billForm');
+const billTable = document.getElementById('billTable');
+const totalAmount = document.getElementById('totalAmount');
+let editingRow = null;
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+const date = document.getElementById('date').value;
+const mealType = document.getElementById('mealType').value;
+const quantity = parseInt(document.getElementById('quantity').value);
+const rate = parseFloat(document.getElementById('rate').value);
+const total = quantity * rate;
+if (editingRow) {
+// Editing existing row
+editingRow.cells[0].innerText = date;
+editingRow.cells[1].innerText = mealType;
+editingRow.cells[2].innerText = quantity;
+editingRow.cells[3].innerText = rate;
+editingRow.cells[4].innerText = total;
+editingRow = null;
+} else {
+// Creating new row
+const row = billTable.insertRow();
+row.insertCell(0).innerText = date;
+row.insertCell(1).innerText = mealType;
+row.insertCell(2).innerText = quantity;
+row.insertCell(3).innerText = rate;
+row.insertCell(4).innerText = total;
+const actionCell = row.insertCell(5);
+// Edit Button
+const editBtn = document.createElement('button');
+editBtn.innerText = 'Edit';
+editBtn.classList.add('action-btn', 'edit-btn');
+editBtn.onclick = function () {
+document.getElementById('date').value = row.cells[0].innerText;
+document.getElementById('mealType').value = row.cells[1].innerText;
+document.getElementById('quantity').value = row.cells[2].innerText;
+document.getElementById('rate').value = row.cells[3].innerText;
+editingRow = row;
+};
+actionCell.appendChild(editBtn);
+// Delete Button
+const deleteBtn = document.createElement('button');
+deleteBtn.innerText = 'Delete';
+deleteBtn.classList.add('action-btn', 'delete-btn');
+deleteBtn.onclick = function () {
+billTable.deleteRow(row.rowIndex - 0);
+calculateTotal();
+};
+actionCell.appendChild(deleteBtn);
+}
+form.reset();
+calculateTotal();
+});
+function calculateTotal() {
+let sum = 0;
+for (let i = 0; i < billTable.rows.length; i++) {
+sum += parseFloat(billTable.rows[i].cells[4].innerText);
+}
+totalAmount.innerText = sum;
+}
+</script>
+</body>
+</html>

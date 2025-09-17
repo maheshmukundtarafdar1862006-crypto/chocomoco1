@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Management - Hygienic Food & No Wastage</title>
+    <link rel="stylesheet" href="image/im.jpg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://placeholder-image-service.onrender.com/image/1200x600?prompt=A%20clean,%20modern%20cafeteria%20with%20healthy%20food%20options&id=ec40df0d-b2ed-434b-8534-6f777820f742') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 50px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #f57c00;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-heading h2 {
+            font-size: 2.5rem;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .section-heading p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .feature-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .feature-content {
+            padding: 25px;
+        }
+        
+        .feature-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2e7d32;
+        }
+        
+        .meal-plan {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .week-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .week-btn {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .week-btn.active {
+            background: #2e7d32;
+            color: white;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .hygiene-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .tip-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tip-card i {
+            font-size: 2.5rem;
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+        
+        .tip-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #2e7d32;
+        }
+        
+        .waste-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .stat {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px;
+        }
+        
+        .stat i {
+            font-size: 3rem;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .stat h3 {
+            font-size: 2.5rem;
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: #2e7d32;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-heading h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <h1>SSPM Mess</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#hygiene">Hygiene</a></li>
+                        <li><a href="#waste-reduction">Waste Reduction</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h2>Healthy Eating, Zero Waste</h2>
+        
+            <p>Our mess management system focuses on providing hygienic, nutritious meals while minimizing food waste through careful planning and sustainable practices.</p>
+        
+        </div>
+    </div>
+
+    <section id="features">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Our Approach</h2>
+                <p>We follow a comprehensive system to ensure food safety, nutrition, and sustainability</p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="image/hyg.jpg" alt="Fresh vegetables being washed in a commercial kitchen">
+                    </div>
+                    <div class="feature-content">
+                        <h3>Hygienic Food Preparation</h3>
+                        <p>All our ingredients are thoroughly cleaned and prepared following strict hygiene protocols to ensure food safety.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="image/b.jpg" alt="Chef planning meals with nutritional balance in mind">
+                    </div>
+                    <div class="feature-content">
+                        <h3>Balanced Nutrition</h3>
+                        <p>Our meals are designed by nutritionists to provide balanced nutrition with the right mix of proteins, carbs, and vitamins.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="image/zero.jpg" alt="Composting food waste in a sustainable garden">
+                    </div>
+                    <div class="feature-content">
+                        <h3>Zero Waste Initiative</h3>
+                        <p>We minimize food waste through careful planning and compost any leftovers to create fertilizer for local farms.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="hygiene">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Hygiene Standards</h2>
+                <p>Our commitment to food safety and cleanliness</p>
+            </div>
+            <div class="hygiene-tips">
+                <div class="tip-card">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <h3>Hand Hygiene</h3>
+                    <p>All staff follow strict handwashing protocols before and during food preparation.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-temperature-high"></i>
+                    <h3>Temperature Control</h3>
+                    <p>Food is stored and cooked at safe temperatures to prevent bacterial growth.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-pump-soap"></i>
+                    <h3>Surface Sanitization</h3>
+                    <p>All preparation surfaces and equipment are sanitized before and after use.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-user-check"></i>
+                    <h3>Staff Health Checks</h3>
+                    <p>Regular health screenings for all kitchen staff to ensure they're fit for food handling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="waste-reduction">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Waste Reduction Strategies</h2>
+                <p>How we minimize food waste in our operations</p>
+            </div>
+            <div class="waste-stats">
+                <div class="stat">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>95%</h3>
+                    <p>Accurate meal planning</p>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-recycle"></i>
+                    <h3>80%</h3>
+                    <p>Food waste composted</p>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-donate"></i>
+                    <h3>10%</h3>
+                    <p>Excess food donated</p>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-seedling"></i>
+                    <h3>5%</h3>
+                    <p>Other uses (animal feed, etc.)</p>
+                </div>
+            </div>
+            <div class="hygiene-tips">
+                <div class="tip-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Portion Control</h3>
+                    <p>We carefully calculate portion sizes to match appetites and minimize leftovers.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Inventory Management</h3>
+                    <p>Advanced tracking systems ensure we only order what we need and use what we have.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-arrows-alt-h"></i>
+                    <h3>Flexible Serving</h3>
+                    <p>Students can choose smaller portions and come back for seconds if still hungry.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-trash-restore"></i>
+                    <h3>Creative Reuse</h3>
+                    <p>Leftovers are creatively repurposed into new dishes when safe to do so.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GreenPlate Mess</h3>
+                    <p>Providing hygienic, nutritious meals with minimal environmental impact.</p>
+                    <p>123 Nutrition Street, Health City</p>
+                    <p>Phone: (123) 456-7890</p>
+                    <p>Email: info@greenplatemess.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#meal-plans">Meal Plans</a></p>
+                    <p><a href="#hygiene">Hygiene Standards</a></p>
+                    <p><a href="#waste-reduction">Waste Reduction</a></p>
+                    <p><a href="#">Feedback Form</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    <p>Subscribe to our newsletter for updates</p>
+                    <form>
+                        <input type="email" placeholder="Your email" style="padding: 10px; width: 70%; border: none; border-radius: 4px; margin-right: 5px;">
+                        <button type="submit" style="padding: 10px; background: #ff9800; color: white; border: none; border-radius: 4px; cursor: pointer;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 GreenPlate Mess. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for the week navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const weekButtons = document.querySelectorAll('.week-btn');
+            
+            weekButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    weekButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    // Here you would typically load the appropriate weekly plan
+                    alert('Loading ' + this.textContent + ' meal plan...');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

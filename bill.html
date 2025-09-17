@@ -1,0 +1,110 @@
+bill
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mess Management - Billing</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #f4f6f8;
+margin: 0;
+padding: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+}
+.billing-container {
+background: #ffffff;
+padding: 30px;
+border-radius: 15px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+max-width: 420px;
+width: 100%;
+}
+h2 {
+text-align: center;
+color: #2c3e50;
+margin-bottom: 20px;
+}
+.form-group {
+margin-bottom: 15px;
+}
+label {
+font-weight: bold;
+display: block;
+margin-bottom: 5px;
+color: #34495e;
+}
+input, select {
+width: 100%;
+padding: 10px;
+border: 1px solid #ccc;
+border-radius: 8px;
+font-size: 14px;
+box-sizing: border-box;
+}
+input:focus, select:focus {
+border-color: #3498db;
+outline: none;
+}
+.btn-submit {
+width: 100%;
+background: #3498db;
+color: white;
+padding: 12px;
+border: none;
+border-radius: 8px;
+font-size: 16px;
+cursor: pointer;
+transition: background 0.3s ease;
+}
+.btn-submit:hover {
+background: #2980b9;
+}
+.note {
+text-align: center;
+font-size: 12px;
+color: #7f8c8d;
+margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<div class="billing-container">
+<h2>Mess Billing</h2>
+<form>
+<div class="form-group">
+<label for="studentName">Student Name</label>
+<input type="text" id="studentName" placeholder="Enter student name" required>
+</div>
+<div class="form-group">
+<label for="rollNumber">Roll Number</label>
+<input type="text" id="rollNumber" placeholder="Enter roll number" required>
+</div>
+<div class="form-group">
+<label for="mealType">Meal Type</label>
+<select id="mealType" required>
+<option value="">--Select Meal--</option>
+<option value="breakfast">Breakfast</option>
+<option value="lunch">Lunch</option>
+<option value="dinner">Dinner</option>
+<option value="snacks">Snacks</option>
+</select>
+</div>
+<div class="form-group">
+<label for="date">Date</label>
+<input type="date" id="date" required>
+</div>
+<div class="form-group">
+<label for="amount">Amount (₹)</label>
+<input type="number" id="amount" placeholder="Enter amount" required>
+</div>
+<button type="submit" class="btn-submit"><a href ="print.html">Generate Bill</a></button>
+</form>
+<p class="note">*Please verify details before submitting</p>
+</div>
+</body>
+</html>

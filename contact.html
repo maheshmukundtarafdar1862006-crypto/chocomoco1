@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .contact-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+      padding: 24px;
+    }
+    .contact-card h1 {
+      margin-top: 0;
+      color: #333;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .contact-card p.subtitle {
+      color: #666;
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+    .field-group {
+      margin-bottom: 16px;
+    }
+    .field-label {
+      font-weight: bold;
+      color: #555;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .field-value {
+      background-color: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      padding: 10px;
+      color: #111827;
+    }
+    .notes {
+      min-height: 80px;
+    }
+    .button-group {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+    }
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #1e40af;
+    }
+    button.secondary {
+      background-color: #6b7280;
+    }
+    button.secondary:hover {
+      background-color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="contact-card" role="region" aria-labelledby="contact-title">
+    <h1 id="contact-title">Contact Details</h1>
+    <p class="subtitle">View and manage contact information</p>
+
+    <div class="field-group">
+      <label class="field-label" for="name">Full Name</label>
+      <div id="name" class="field-value">Yash Panchal</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="email">Email Address</label>
+      <div id="email" class="field-value">yashpanchl2610@gmail.com</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="phone">Phone Number</label>
+      <div id="phone" class="field-value">+91 7387695991</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="company">Company</label>
+      <div id="company" class="field-value">SSPM COLLEGE OF ENGG.  Inc.</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="position">Position</label>
+      <div id="position" class="field-value">SE comp</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="address">Address</label>
+      <div id="address" class="field-value">Harkul Bk, Kankavli, Sindhudurg</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="city">City</label>
+      <div id="city" class="field-value">Kankavli</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="state">State</label>
+      <div id="state" class="field-value">Maharashtra</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="zip">ZIP Code</label>
+      <div id="zip" class="field-value">416612</div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="notes">Notes</label>
+      <div id="notes" class="field-value notes">
+        Prefers email communication during business hours (9am-5pm EST)
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button type="button">Edit Contact</button>
+      <button type="button" class="secondary">Send Message</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kokan Mess Menu - Authentic Coastal Cuisine</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #f8c471 0%, #f39c12 100%);
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+      border-radius: 0 0 15px 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    
+    .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+    
+    .menu-section {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+    
+    .menu-section:hover {
+      transform: translateY(-5px);
+    }
+    
+    .section-header {
+      background: #2980b9;
+      color: white;
+      padding: 15px 20px;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .food-item {
+      padding: 20px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .food-item:last-child {
+      border-bottom: none;
+    }
+    
+    .food-info {
+      flex: 1;
+    }
+    
+    .food-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+    
+    .food-description {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    
+    .food-price {
+      font-weight: 700;
+      color: #27ae60;
+      font-size: 1.1rem;
+    }
+    
+    .food-image {
+      width: 100px;
+      height: 80px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-left: 15px;
+    }
+    
+    .food-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .badge {
+      background: #e74c3c;
+      color: white;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-left: 8px;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #7f8c8d;
+      border-top: 1px solid #eee;
+      margin-top: 30px;
+    }
+    
+    @media (max-width: 768px) {
+      .menu-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .food-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .food-image {
+        width: 100%;
+        height: 150px;
+        margin: 15px 0 0 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SSPM Mess Menu</h1>
+      <p class="subtitle">Authentic Coastal Maharashtrian Cuisine</p>
+    </header>
+    
+    <div class="menu-container">
+      <!-- Breakfast Section -->
+      <div class="menu-section">
+        <div class="section-header">
+          <span>Breakfast</span>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Misal Pav <span class="badge">Spicy</span></div>
+            <div class="food-description">Spicy sprouted curry with farsan, served with pav</div>
+            <div class="food-price">₹80</div>
+          </div>
+          <div class="food-image">
+            <img src="image/misal.jpg"  alt="Spicy Maharashtrian misal pav with sprouts and crispy toppings">
+          </div>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Poha</div>
+            <div class="food-description">Flattened rice with onions, peanuts and spices</div>
+            <div class="food-price">₹50</div>
+          </div>
+          <div class="food-image">
+            <img src="image/poha.jpg" alt="Maharashtrian style poha with peanuts and fresh coriander">
+          </div>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Puri bhaji</div>
+            <div class="food-description">Taste the tradition , love the flavour</div>
+            <div class="food-price">₹60</div>
+          </div>
+          <div class="food-image">
+            <img src="image/puri.jpg" alt="Crispy onion bhajji fritters with green chutney">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Lunch Section -->
+      <div class="menu-section">
+        <div class="section-header">
+          <span>Lunch Thali</span>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Fish Thali <span class="badge">Special</span></div>
+            <div class="food-description">Fresh fish curry, rice, chapati, sol kadi, veggies</div>
+            <div class="food-price">₹180</div>
+          </div>
+          <div class="food-image">
+            <img src="image/fish.jpg" alt="Kokani fish thali with fresh fish curry and traditional sides">
+          </div>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Vegetarian Thali</div>
+            <div class="food-description">2 vegetables, dal, rice, chapati, papad, salad</div>
+            <div class="food-price">₹120</div>
+          </div>
+          <div class="food-image">
+            <img src="image/thali.jpg" alt="Maharashtrian vegetarian thali with multiple dishes and rice">
+          </div>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Chicken Thali</div>
+            <div class="food-description">Spicy chicken curry, rice, chapati, raita, salad</div>
+            <div class="food-price">₹150</div>
+          </div>
+          <div class="food-image">
+            <img src="image/chicken.jpg" alt="Kokani style chicken thali with spicy curry and sides">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Seafood Specials -->
+      <div class="menu-section">
+        <div class="section-header">
+          <span>Seafood Specials</span>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Bombil Fry</div>
+            <div class="food-description">Crispy fried bombay duck fish</div>
+            <div class="food-price">₹160</div>
+          </div>
+          <div class="food-image">
+            <img src="image/bombil.jpg" alt="Crispy golden fried Bombay duck fish with lemon wedges">
+          </div>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Prawns Sukka</div>
+            <div class="food-description">Spicy dry prawns preparation with coconut</div>
+            <div class="food-price">₹200</div>
+          </div>
+          <div class="food-image">
+            <img src="image/prawns.jpg" alt="Spicy Kokani prawns sukka with grated coconut and spices">
+          </div>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Fish Curry Rice</div>
+            <div class="food-description">Traditional kokani fish curry with steamed rice</div>
+            <div class="food-price">₹140</div>
+          </div>
+          <div class="food-image">
+            <img src="image/curry.jpg" alt="Traditional Kokani fish curry served with steamed rice">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Vegetarian Specials -->
+      <div class="menu-section">
+        <div class="section-header">
+          <span>Vegetarian Specials</span>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Amti</div>
+            <div class="food-description">Spicy lentil curry with kokum and goda masala</div>
+            <div class="food-price">₹90</div>
+          </div>
+          <div class="food-image">
+            <img src="image/amti.jpg" alt="Traditional Maharashtrian amti lentil curry with spices">
+          </div>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Zunka Bhakar</div>
+            <div class="food-description">Chickpea flour stir fry with traditional bread</div>
+            <div class="food-price">₹70</div>
+          </div>
+          <div class="food-image">
+            <img src="image/bhakar.jpg" alt="Traditional Maharashtrian zunka bhakar with chickpea flour dish">
+          </div>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Bharli Vangi</div>
+            <div class="food-description">Stuffed baby eggplants with peanut masala</div>
+            <div class="food-price">₹110</div>
+          </div>
+          <div class="food-image">
+            <img src="image/vangi.jpg" alt="Stuffed baby eggplants with spicy peanut masala filling">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Beverages -->
+      <div class="menu-section">
+        <div class="section-header">
+          <span>Beverages</span>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Sol Kadi</div>
+            <div class="food-description">Refreshing kokum and coconut drink</div>
+            <div class="food-price">₹60</div>
+          </div>
+          <div class="food-image">
+            <img src="image/sol.jpg" alt="Refreshing pink sol kadi drink with kokum and coconut">
+          </div>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Coffee</div>
+            <div class="food-description">Strong and refreshing</div>
+            <div class="food-price">₹50</div>
+          </div>
+          <div class="food-image">
+            <img src="image/coffee.jpg" alt="Sweet and tangy kokum sherbet in a glass">
+          </div>
+        </div>
+        
+        <div class="food-item">
+          <div class="food-info">
+            <div class="food-name">Chai</div>
+            <div class="food-description">Traditional Indian masala tea</div>
+            <div class="food-price">₹20</div>
+          </div>
+          <div class="food-image">
+            <img src="image/chaha.png" alt="Steaming cup of Indian masala chai with spices">
+          </div>
+        </div>
+      </div>
+    </div>
+     
+    <footer>
+      <li><a href="start - main.html">Home</a></li>
+      <p>© 2023 Kokan Mess - Serving Authentic Coastal Cuisine</p>
+      <p>Note: Menu items subject to availability. Prices exclusive of taxes.</p>
+    </footer>
+  </div>
+</body>
+</html>
